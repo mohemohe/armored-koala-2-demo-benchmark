@@ -63,6 +63,7 @@ EN（エネルギー）の消費・回復・待機時間、QB（クイックブ�
 
 - **OpenAI GPT系モデル**: [Codex](https://openai.com/ja-JP/codex/) Ultra
 - **Anthropic Claude系モデル**: [Claude Code](https://claude.com/ja/product/claude-code) xhigh + ultracode
+- **Congition SWE系モデル**: [Devin CLI](https://docs.devin.ai/ja/cli) 原則max
 - **その他のモデル**: [OpenCode](https://opencode.ai/ja) 原則max
 
 ### ベンチマーク実行方法
