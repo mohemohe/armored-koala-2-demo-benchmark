@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARMORED KOALA 2 DEMO</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/src/ui/style.css" />
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <div id="hud" class="hidden">
+    <div id="fcs-ring">
+      <div id="fcs-progress"></div>
+      <div id="crosshair">+</div>
+      <div id="lock-label">未捕捉</div>
+    </div>
+    <div id="target-marker" class="marker hidden">□ 対象</div>
+    <div id="aim-marker" class="marker hidden">◇ 補正</div>
+    <div id="hit-indicators"></div>
+
+    <section id="objective-panel" class="hud-panel">
+      <div id="sector-name">区画: --</div>
+      <div id="objective-text">目標: --</div>
+      <div id="control-count">制御砲台 0/6</div>
+      <div id="gate-state">搬出ゲート: 閉鎖</div>
+    </section>
+
+    <section id="weapon-panel" class="hud-panel">
+      <div class="panel-title">武器</div>
+      <div id="weapon-name">マシンガン</div>
+      <div id="ammo-count">300</div>
+      <div id="weapon-note">1 / 2 / 3で切替</div>
+      <div id="reject-warning"></div>
+    </section>
+
+    <section id="en-panel" class="hud-panel">
+      <div class="panel-title">EN</div>
+      <div class="bar"><div id="en-bar"></div></div>
+      <div id="en-text">120 / 120</div>
+    </section>
+
+    <section id="hp-panel" class="hud-panel">
+      <div class="panel-title">HP</div>
+      <div class="bar hp"><div id="hp-bar"></div></div>
+      <div id="hp-text">1000 / 1000</div>
+    </section>
+
+    <section id="movement-panel" class="hud-panel">
+      <div id="movement-mode">移動: 通常</div>
+      <div id="qb-state">QB: 使用可</div>
+      <div id="telegraph-warning"></div>
+    </section>
+  </div>
+
+  <div id="garage-screen" class="screen">
+    <div class="screen-content garage-layout">
+      <header>
+        <h1>ARMORED KOALA 2 <span>DEMO</span></h1>
+        <p>コアラ頭部を持つ重装機体を操作し、封鎖された廃工場から脱出せよ。</p>
+      </header>
+      <div class="garage-columns">
+        <section>
+          <h2>FCS（射撃管制）</h2>
+          <div id="fcs-options" class="option-list"></div>
+        </section>
+        <section>
+          <h2>ジェネレーター</h2>
+          <div id="generator-options" class="option-list"></div>
+        </section>
+        <section>
+          <h2>脚部</h2>
+          <div id="legs-options" class="option-list"></div>
+        </section>
+      </div>
+      <section id="effective-stats" class="stats-box"></section>
+      <section class="instructions">
+        <h2>操作方法</h2>
+        <div class="instruction-grid">
+          <span>WASD</span><span>移動</span>
+          <span>マウス</span><span>視点・照準</span>
+          <span>左クリック</span><span>射撃（押している間）</span>
+          <span>1 / 2 / 3</span><span>マシンガン / ビーム / ミサイル</span>
+          <span>Space短押し</span><span>ジャンプ</span>
+          <span>Space長押し</span><span>飛行（20 EN/秒）</span>
+          <span>Shiftを1回押す</span><span>グライド切替（0 EN、押し続け不要）</span>
+          <span>Qを1回押す</span><span>クイックブースト（単発・36 EN・0.15秒噴射後は自動グライド）</span>
+          <span>左Ctrl</span><span>ブレーキ／停止</span>
+          <span>Esc</span><span>一時停止</span>
+        </div>
+        <p class="important">対象を中央のFCS領域に保てば、マシンガンの偏差と重力落下、ビームの即時照準、ミサイルの偏差方向をFCSが自動補正します。中央照準を補正マーカーへ手動で合わせる必要はありません。</p>
+      </section>
+      <div class="button-row">
+        <button id="sortie-button" class="primary">出撃する</button>
+      </div>
+      <p class="small-note">出撃後は機体構成を変更できません。初期構成: 中範囲FCS / 均衡ジェネレーター / 2脚 / マシンガン。</p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="screen hidden">
+    <div class="screen-content compact">
+      <h1>一時停止</h1>
+      <p id="pointer-lock-message">ポインターロック中のみ操作できます。</p>
+      <div class="button-row vertical">
+        <button id="resume-button" class="primary">再開する</button>
+        <button id="restart-button">同じ構成で再出撃</button>
+        <button id="garage-button">格納庫へ戻る</button>
+      </div>
+      <section class="instructions small">
+        <p>Qは単発36 ENのクイックブーストです。噴射後は自動で0 ENのグライドへ移行します。停止は左Ctrl、またはShiftでグライド解除です。</p>
+        <p>中央円内の対象は自動ロックされます。補正照準マーカーへ手動照準を合わせる必要はありません。</p>
+      </section>
+    </div>
+  </div>
+
+  <div id="result-screen" class="screen hidden">
+    <div class="screen-content compact">
+      <h1 id="result-title">クリア</h1>
+      <p id="result-detail"></p>
+      <div class="button-row vertical">
+        <button id="result-restart-button" class="primary">同じ構成で再出撃</button>
+        <button id="result-garage-button">格納庫へ戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
