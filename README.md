@@ -7,7 +7,7 @@ LLMコーディングエージェントの総合的な実装能力を評価す�
 **ARMORED KOALA 2 (AK2) DEMO** は、コアラの頭部を持つ戦闘ロボットを操作して廃工場から脱出する、TPS視点の高速メカアクションシューティングゲームです。  
 [Three.js](https://threejs.org/)を使用してブラウザ上で動作する、実際にプレイ可能なゲームとして完成させることが求められます。
 
-![sonnet-5.5の例](https://i.imgur.com/UU1xMhO.png)
+![Opus 5.6の例](https://i.imgur.com/L9lCgXQ.jpeg)
 
 ### ゲーム内容
 
