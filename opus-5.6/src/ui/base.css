@@ -1,0 +1,99 @@
+/* 計器盤の共通様式: 象牙色の刻印、暗い金属板、角を落とした細枠 */
+html { font-size: max(10px, calc(6px + min(100vw / 128, 100vh / 72))); }
+
+.ak2-ui {
+  --ink: #ece9dc;
+  --ink-2: #b9beb4;
+  --ink-3: #8a938d;
+  --line: rgba(236, 233, 220, .3);
+  --line-soft: rgba(236, 233, 220, .15);
+  --plate: rgba(12, 18, 19, .64);
+  --plate-deep: rgba(12, 18, 19, .92);
+  --dark: #10191a;
+  --patina: #2fb8a0;
+  --patina-hi: #6fdcc8;
+  --amber: #ff8a2b;
+  --control: #ffc247;
+  --threat: #ff5a44;
+  --jp: 'M PLUS 1p', sans-serif;
+  --en: 'Chakra Petch', 'M PLUS 1p', sans-serif;
+  --num: 'Saira Condensed', 'M PLUS 1p', sans-serif;
+  --frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M10.5 .5H47.5V37.5L37.5 47.5H.5V10.5Z' fill='%230c1213' fill-opacity='.64' stroke='%23ece9dc' stroke-opacity='.34'/%3E%3C/svg%3E");
+  --frame-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M10.5 .5H47.5V37.5L37.5 47.5H.5V10.5Z' fill='%23101819' fill-opacity='.95' stroke='%23ece9dc' stroke-opacity='.42'/%3E%3C/svg%3E");
+  --frame-btn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M8.5 .5H47.5V39.5L39.5 47.5H.5V8.5Z' fill='%23182324' fill-opacity='.9' stroke='%23ece9dc' stroke-opacity='.5'/%3E%3C/svg%3E");
+  --frame-btn-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M8.5 .5H47.5V39.5L39.5 47.5H.5V8.5Z' fill='%23ece9dc' stroke='%23ece9dc'/%3E%3C/svg%3E");
+  --frame-main: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M8.5 .5H47.5V39.5L39.5 47.5H.5V8.5Z' fill='%23ff8a2b' stroke='%23ffb67a'/%3E%3C/svg%3E");
+  --hazard: repeating-linear-gradient(-45deg, var(--amber) 0 .5rem, #1a1410 .5rem 1rem);
+  color: var(--ink);
+  font: 500 .875rem/1.5 var(--jp);
+  font-feature-settings: 'palt' 0;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  word-break: auto-phrase;
+}
+.ak2-ui *, .ak2-ui *::before, .ak2-ui *::after { box-sizing: border-box; }
+.ak2-ui [hidden] { display: none !important; }
+:where(.ak2-ui) :where(h1, h2, h3, p, ul, ol, dl, dd, dt, figure, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; }
+:where(.ak2-ui) :where(ul, ol) { list-style: none; }
+.ak2-ui b { font-weight: 700; }
+.ak2-ui svg { display: block; fill: currentColor; }
+.ak2-ui i { font-style: normal; }
+.ui-base { position: absolute; inset: 0; }
+
+.cap { color: var(--ink-2); font-size: .72rem; font-weight: 500; }
+.unit { font: 500 .78rem var(--num); color: var(--ink-2); margin-left: .25em; }
+
+.digits { display: inline-flex; align-items: baseline; justify-content: flex-end; font-family: var(--num); font-weight: 600; line-height: 1; }
+.digits span { display: inline-block; width: .5em; text-align: center; }
+.digits span[data-p] { width: .26em; }
+.digits span:empty { display: none; }
+
+.ak2-ui kbd {
+  display: inline-block; min-width: 1.5rem; padding: 0 .38rem; border: 1px solid var(--line); border-bottom-width: 2px;
+  background: rgba(236, 233, 220, .07); color: var(--ink); font: 600 .75rem/1.35rem var(--en); text-align: center; white-space: nowrap;
+}
+
+/* ボタン */
+.btn {
+  pointer-events: auto; cursor: pointer; border: 0 solid transparent; background: none; color: var(--ink);
+  border-image: var(--frame-btn) 12 fill / .6rem stretch;
+  padding: .5rem 1.1rem; font: 700 .875rem/1.4 var(--jp); white-space: nowrap;
+}
+.btn kbd { margin: 0 -.3rem 0 .6rem; line-height: 1.1rem; font-size: .68rem; }
+.btn:hover { border-image-source: var(--frame-btn-hot); color: var(--dark); }
+.btn:hover kbd { color: var(--dark); border-color: rgba(16, 25, 26, .5); }
+.btn:active { transform: translateY(1px); }
+.btn-main { border-image-source: var(--frame-main); color: #1a1008; }
+.ak2-ui :is(button, input, .dialog-body):focus { outline: none; }
+.ak2-ui :is(button, input[type='range'], .dialog-body):focus-visible { outline: 2px solid var(--patina-hi); outline-offset: 3px; }
+
+.caution { position: relative; padding-left: 1.35rem; color: var(--ink-2); font-size: .72rem; line-height: 1.45; }
+.caution::before { content: ''; position: absolute; left: 0; top: .1rem; width: .95rem; height: .85rem; background: linear-gradient(var(--dark) 0 0) 50% 62% / .13rem .36rem no-repeat var(--amber); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* 棒状の計器 */
+.gauge { position: relative; height: .8rem; background: rgba(236, 233, 220, .13); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.gauge > i { position: absolute; inset: 0; transform-origin: 0 50%; }
+.gauge-fill { display: block; background: var(--ink); }
+.gauge-trail { background: var(--amber); }
+.gauge-thin { height: .3rem; box-shadow: none; }
+
+/* 紋章とロゴ */
+.crest { width: 4rem; height: 4rem; flex: none; }
+.crest-plate { fill: #182324; stroke: var(--ink); stroke-width: 1.6; }
+.crest-line { fill: none; stroke: var(--line); stroke-width: .8; }
+.crest-paw { fill: var(--ink); }
+.crest-leaf { fill: var(--patina); }
+.crest-vein { fill: none; stroke: #182324; stroke-width: 1.1; }
+.logo { position: relative; display: block; }
+.logo svg { width: 100%; overflow: visible; }
+.logo-top, .logo-main, .logo-demo { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: miter; stroke-miterlimit: 8; }
+.logo-top { stroke-width: 2.6; }
+.logo-ear { fill: var(--ink); stroke: none; }
+.logo-nose { fill: var(--ink); stroke: none; }
+.logo-rule { stroke: var(--patina); stroke-width: 1.6; fill: none; }
+.logo-two-plate { fill: var(--amber); }
+.logo-two-ink { fill: none; stroke: #1a1008; stroke-width: 5.4; stroke-linejoin: miter; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ak2-ui *, .ak2-ui *::before, .ak2-ui *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

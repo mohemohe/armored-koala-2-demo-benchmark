@@ -1,0 +1,36 @@
+{
+  "name": "armored-koala-2-demo",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "ARMORED KOALA 2 DEMO - TPS high-speed mech action built with Three.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "audit": "tsx tools/stage-audit.ts",
+    "playthrough": "tsx tools/playthrough.ts",
+    "measure": "tsx tools/measure.ts",
+    "e2e": "node tools/e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource/chakra-petch": "5.3.1",
+    "@fontsource/m-plus-1p": "5.3.1",
+    "@fontsource/saira-condensed": "5.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "playwright-core": "1.66.1",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

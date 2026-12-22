@@ -1,0 +1,167 @@
+.hud { position: absolute; inset: 0; opacity: 0; visibility: hidden; text-shadow: 0 0 .2rem rgba(6, 10, 11, .8); }
+[data-screen='playing'] .hud, [data-screen='paused'] .hud { opacity: 1; visibility: visible; }
+[data-screen='paused'] .hud { opacity: .4; }
+[data-screen='paused'] .hud > :not(canvas) { visibility: hidden; }
+/* 被弾方向と射撃予告は、通知や目標欄より手前に出す */
+.hud-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.hud section { position: absolute; }
+
+/* 区画 */
+.hud-sector { left: 1.5rem; top: 1.4rem; display: flex; align-items: center; gap: .8rem; padding: .5rem 1rem .5rem .9rem; border-image: var(--frame) 14 fill / .8rem stretch; border-style: solid; border-width: 0; }
+.sector-no { font: 500 .95rem/1 var(--num); color: var(--ink-2); display: flex; align-items: baseline; }
+.sector-no .digits { font-size: 1.9rem; color: var(--ink); }
+.sector-body { padding-left: .8rem; border-left: 1px solid var(--line); }
+.sector-name { display: block; font-size: 1rem; line-height: 1.3; white-space: nowrap; }
+.sector-en { display: block; font: 500 .68rem/1.3 var(--en); color: var(--ink-2); white-space: nowrap; }
+.sector-clock { padding-left: .8rem; border-left: 1px solid var(--line); }
+.sector-clock .cap { display: block; font-size: .64rem; line-height: 1.2; }
+.clock { font-size: 1.25rem; }
+
+/* 区画へ入ったときの表示 */
+.hud-banner { position: absolute; left: 1.5rem; top: 6.6rem; display: flex; align-items: center; gap: 1rem; opacity: 0; transform: translateX(-1.5rem); transition: opacity .35s, transform .35s; }
+.hud-banner[data-on] { opacity: 1; transform: none; }
+.banner-no { font: 600 4.6rem/.8 var(--num); color: var(--ink); }
+.hud-banner b { display: block; font-size: 1.9rem; line-height: 1.2; }
+.banner-en { display: block; font: 600 .85rem/1.3 var(--en); letter-spacing: .06em; color: var(--ink); }
+.hud-banner > div { position: relative; padding: .1rem 0 .4rem; }
+.hud-banner > div::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--patina-hi) 0 24%, var(--line) 24%); transform: scaleX(0); transform-origin: 0 50%; transition: transform .7s .15s cubic-bezier(.2, .8, .2, 1); }
+.hud-banner[data-on] > div::after { transform: none; }
+
+/* 目標 */
+.hud-objective { left: 50%; top: 1.4rem; width: 27rem; transform: translateX(-50%); border: 0 solid transparent; border-image: var(--frame) 14 fill / .8rem stretch; padding: .45rem 1rem .5rem; }
+.control-row { display: flex; align-items: center; gap: .7rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line-soft); }
+.control-cells { display: flex; flex: 1; gap: .28rem; }
+.control-cell { position: relative; flex: 1; height: 1.05rem; border: 1px solid var(--control); color: var(--control); font: 600 .74rem/calc(1.05rem - 2px) var(--num); text-align: center; clip-path: polygon(.3rem 0, 100% 0, 100% calc(100% - .3rem), calc(100% - .3rem) 100%, 0 100%, 0 .3rem); text-shadow: none; }
+.control-cell[data-state] { background: var(--patina-hi); border-color: var(--patina-hi); color: transparent; }
+.control-cell[data-state]::after { content: ''; position: absolute; left: 50%; top: 42%; width: .32rem; height: .6rem; border: solid var(--dark); border-width: 0 .13rem .13rem 0; transform: translate(-50%, -50%) rotate(42deg); }
+.control-cell[data-state='opening'] { animation: blink .4s steps(2, jump-none) infinite; }
+.control-count { font: 600 1.05rem/1 var(--num); }
+.guide-row { display: flex; align-items: center; gap: .75rem; padding-top: .4rem; }
+.guide-arrow { width: 1.5rem; height: 1.5rem; flex: none; }
+.guide-body { flex: 1; min-width: 0; }
+.guide-head { display: flex; align-items: baseline; gap: .6rem; line-height: 1.3; white-space: nowrap; }
+.guide-title { color: var(--ink-2); font-size: .7rem; }
+.guide-goal { overflow: hidden; text-overflow: ellipsis; font-size: .78rem; }
+.guide-label { display: block; font-size: .92rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.guide-range { text-align: right; }
+.guide-distance { display: block; font: 600 1.25rem/1.05 var(--num); white-space: nowrap; }
+.guide-level { display: block; font-size: .72rem; line-height: 1.25; color: var(--ink-2); white-space: nowrap; }
+.guide-level[data-dir] { color: var(--ink); font-weight: 700; }
+.guide-level[data-dir]::before { content: ''; display: inline-block; width: .6rem; height: .5rem; margin-right: .25rem; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.guide-level[data-dir='down']::before { transform: scaleY(-1); }
+.hud-objective[data-gate] { padding-top: .75rem; }
+.hud-objective[data-gate]::after { content: ''; position: absolute; left: .7rem; right: 1px; top: 1px; height: .3rem; background: var(--hazard); }
+.hud-objective[data-gate] .guide-title { color: var(--patina-hi); font-size: .8rem; font-weight: 700; }
+
+.hud-notices { position: absolute; left: 50%; top: 7.6rem; transform: translateX(-50%); display: grid; justify-items: center; gap: .3rem; }
+.notice { display: flex; align-items: baseline; gap: .8rem; padding: .3rem 1rem; background: var(--plate-deep); border-left: .3rem solid var(--ink); white-space: nowrap; animation: notice .35s cubic-bezier(.2, .8, .2, 1); }
+.notice b { font-size: 1rem; }
+.notice span { font-size: .82rem; color: var(--ink-2); }
+.notice[data-kind='open'] { border-color: var(--patina-hi); }
+.notice[data-kind='gate'] { border-color: var(--amber); padding-block: .5rem; }
+.notice[data-kind='gate'] b { font-size: 1.25rem; }
+.notice[data-kind='gate'] span { color: var(--dark); background: var(--patina-hi); padding: 0 .5rem; font-weight: 700; text-shadow: none; }
+
+/* 武器 */
+.hud-weapon { left: 1.5rem; bottom: 1.4rem; width: 17.5rem; border: 0 solid transparent; border-image: var(--frame) 14 fill / .8rem stretch; padding: .6rem .9rem .7rem; }
+.hud-weapon header { display: flex; align-items: baseline; justify-content: space-between; }
+.weapon-name { font-size: 1.05rem; line-height: 1.3; }
+.weapon-en { font: 500 .68rem var(--en); color: var(--ink-2); }
+.ammo { position: relative; display: flex; align-items: baseline; gap: .5rem; height: 3.1rem; }
+.ammo .cap { align-self: center; }
+.ammo-now { font-size: 3.3rem; }
+.ammo-max { font: 500 1.1rem var(--num); color: var(--ink-2); }
+.ammo-note { margin-left: auto; font-size: .78rem; font-weight: 700; }
+.ammo-inf { display: none; align-self: center; width: 3.9rem; }
+[data-weapon='beam'] .ammo-inf { display: block; }
+[data-weapon='beam'] .ammo-now { display: none; }
+[data-weapon='beam'] .ammo-max { align-self: center; font: 700 1rem var(--jp); color: var(--ink); }
+[data-weapon='beam'] .ammo-note { align-self: center; font: 600 1rem var(--num); border: 1px solid var(--patina-hi); padding: 0 .4rem; }
+.hud-weapon[data-low] :is(.ammo-now, .ammo-note) { color: var(--amber); }
+.wait { display: flex; align-items: center; gap: .6rem; }
+.wait .gauge { flex: 1; }
+.wait .gauge-fill { background: var(--ink-3); }
+[data-ready] .wait .gauge-fill { background: var(--ink); }
+.wait-text { width: 4.4rem; font-size: .74rem; font-weight: 700; text-align: right; white-space: nowrap; }
+.weapon-list { margin-top: .45rem; border-top: 1px solid var(--line-soft); }
+.weapon-list li { position: relative; display: flex; align-items: center; gap: .5rem; height: 1.7rem; padding-right: .35rem; border-bottom: 1px solid var(--line-soft); color: var(--ink-2); font-size: .8rem; }
+.weapon-list li[data-active] { background: var(--ink); color: var(--dark); text-shadow: none; }
+.weapon-list li[data-active] kbd { color: var(--dark); border-color: rgba(16, 25, 26, .5); }
+.weapon-list kbd { margin-left: .3rem; min-width: 1.25rem; line-height: 1.05rem; }
+.row-icon { width: 2rem; }
+.row-name { flex: 1; white-space: nowrap; font-weight: 700; }
+.row-note { font-size: .7rem; white-space: nowrap; }
+.row-ammo { min-width: 1.8rem; text-align: right; font: 600 .98rem var(--num); }
+.weapon-list li:nth-child(2) .row-ammo { font: 700 .74rem var(--jp); }
+.row-wait { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: var(--patina-hi); transform-origin: 0 50%; opacity: 0; }
+.row-wait[data-on] { opacity: 1; }
+
+/* 機動と EN */
+.hud-energy { right: 1.5rem; bottom: 1.4rem; width: 19rem; border: 0 solid transparent; border-image: var(--frame) 14 fill / .8rem stretch; padding: .6rem .9rem .75rem; }
+.motion { display: grid; grid-template-columns: 6rem 1fr; gap: .9rem; align-items: end; }
+.speed > div:nth-child(2) { display: flex; align-items: baseline; height: 1.9rem; }
+.speed-now { font-size: 1.95rem; }
+.qb { display: grid; grid-template-columns: auto 1fr; gap: .55rem; align-items: center; }
+.qb > kbd { font-size: 1.05rem; line-height: 1.9rem; min-width: 2rem; }
+.qb-body .cap { display: block; font-size: .7rem; line-height: 1.3; white-space: nowrap; }
+.qb-text { display: block; font-size: .84rem; line-height: 1.5; white-space: nowrap; }
+.qb .gauge-fill { background: var(--ink-3); }
+.qb[data-state='ready'] > kbd { background: var(--patina-hi); border-color: var(--patina-hi); color: var(--dark); text-shadow: none; }
+.qb[data-state='ready'] .gauge-fill { background: var(--patina-hi); }
+.qb[data-state='short'] .qb-text { color: var(--amber); }
+.qb:not([data-state='ready']) > kbd { opacity: .5; border-style: dashed; }
+.lamps { display: flex; gap: .25rem; margin-top: .45rem; }
+.lamps-v { margin-top: .25rem; }
+.lamp { flex: 1; border: 1px solid var(--line-soft); color: var(--ink-3); font-size: .72rem; line-height: 1.3rem; text-align: center; white-space: nowrap; }
+.lamp[data-on] { background: var(--ink); border-color: var(--ink); color: var(--dark); font-weight: 700; text-shadow: none; }
+.lamp-brake[data-on] { background: var(--amber); border-color: var(--amber); }
+.en { margin-top: .6rem; padding-top: .45rem; border-top: 1px solid var(--line-soft); }
+.en-head { display: flex; align-items: baseline; gap: .45rem; }
+.en-head .cap { font: 600 1rem var(--num); }
+.en-now { font-size: 2.7rem; }
+.en-max { font: 500 1.1rem var(--num); color: var(--ink-2); }
+.en-state { margin-left: auto; text-align: right; line-height: 1.3; }
+.en-status { display: block; font-size: .8rem; white-space: nowrap; }
+.en-drain { display: block; min-height: 1rem; font-size: .7rem; color: var(--amber); font-weight: 700; white-space: nowrap; }
+.gauge-en { height: 1rem; margin-top: .1rem; margin-bottom: .95rem; overflow: visible; }
+.gauge-en .gauge-fill { background: var(--patina-hi); }
+.gauge-en .gauge-trail { background: rgba(236, 233, 220, .6); }
+[data-en='wait'] .gauge-en .gauge-fill, [data-en='air'] .gauge-en .gauge-fill { background: var(--patina); }
+[data-short] .gauge-en .gauge-fill { background: repeating-linear-gradient(-60deg, var(--amber) 0 .4rem, #b25c17 .4rem .6rem); }
+[data-short] .en-now { color: var(--amber); }
+.en-ticks { position: absolute; inset: 0; }
+.en-ticks i { position: absolute; top: 0; height: 1.5rem; width: 2px; margin-left: -1px; background: var(--dark); box-shadow: 1px 0 0 var(--ink-2); }
+.en-ticks span { position: absolute; right: .3rem; top: 1.15rem; font: 500 .72rem/1 var(--num); color: var(--ink-2); white-space: nowrap; }
+
+/* HP */
+.hud-hp { left: 50%; bottom: 1.4rem; width: 31.6rem; transform: translateX(-50%); padding: .15rem .8rem .6rem; border: 0 solid transparent; border-image: var(--frame) 14 fill / .8rem stretch; }
+.hp-head { display: flex; align-items: baseline; gap: .45rem; }
+.hp-head .cap { color: var(--ink); }
+.hp-icon { width: 1.7rem; align-self: center; margin-bottom: .1rem; }
+.hp-now { font-size: 1.75rem; }
+.hp-max { font: 500 1rem var(--num); color: var(--ink); }
+.hp-status { margin-left: auto; font-size: .82rem; font-weight: 700; background: var(--threat); color: #1b0805; padding: 0 .7rem; text-shadow: none; }
+.hp-status:empty { display: none; }
+.gauge-hp { height: .75rem; background: rgba(12, 18, 19, .7); }
+.gauge-scale { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), rgba(12, 18, 19, .85) calc(10% - 2px) 10%); }
+[data-lowhp] .gauge-hp .gauge-fill { background: var(--threat); }
+[data-lowhp] .hp-status { animation: blink .9s steps(2, jump-none) infinite; }
+[data-lowhp] .hp-now { color: #ff8c7b; }
+.hud-lowhp { position: absolute; inset: .6rem; opacity: 0; }
+[data-lowhp] .hud-lowhp { opacity: 1; }
+.hud-lowhp i { position: absolute; width: 5rem; height: 5rem; border: solid var(--threat); border-width: 3px 0 0 3px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.hud-lowhp i:nth-child(1) { left: 0; top: 0; }
+.hud-lowhp i:nth-child(2) { right: 0; top: 0; transform: rotate(90deg); }
+.hud-lowhp i:nth-child(3) { right: 0; bottom: 0; transform: rotate(180deg); }
+.hud-lowhp i:nth-child(4) { left: 0; bottom: 0; transform: rotate(-90deg); }
+
+/* 発射・QB の拒否 */
+.hud-deny { position: absolute; left: 50%; top: calc(50% + 5.2rem); transform: translateX(-50%); display: flex; align-items: center; gap: .7rem; padding: .3rem .9rem; background: var(--plate-deep); border: 1px solid var(--amber); opacity: 0; white-space: nowrap; }
+.hud-deny[data-on] { opacity: 1; animation: deny .22s; }
+.hud-deny::before { content: ''; width: .85rem; height: .85rem; border: 2px solid var(--amber); border-radius: 50%; background: linear-gradient(45deg, transparent 44%, var(--amber) 44% 56%, transparent 56%); }
+.hud-deny b { font-size: .92rem; }
+.hud-deny span { font-size: .78rem; color: var(--ink-2); }
+
+@keyframes blink { from { opacity: 1; } to { opacity: .35; } }
+@keyframes notice { from { opacity: 0; transform: translateY(-.6rem); } }
+@keyframes deny { 0%, 60% { margin-left: -.5rem; } 30%, 90% { margin-left: .5rem; } }
